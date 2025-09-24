@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Ownership Cost Calculator</title>
+    <!-- Use the Inter font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-4 sm:p-8 flex items-center justify-center min-h-screen">
+
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-4xl p-6 sm:p-10 my-8">
+        <header class="text-center mb-8">
+            <!-- Personalized Header -->
+            <div class="flex items-center justify-center space-x-4 mb-2">
+                
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900">Jonas Chai Toyota PJ car ownership cost calculator 🚗</h1>
+            </div>
+            
+            <p class="text-sm sm:text-base text-gray-500 max-w-2xl mx-auto mt-2">I created this website to help my customers get a complete picture of car ownership. This tool calculates the total cost over the specified loan tenure, including purchase, financing, and running costs, giving you clarity and peace of mind.</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Input Section -->
+            <div class="bg-gray-50 p-6 rounded-2xl shadow-inner">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Input Details</h2>
+                <div class="space-y-6">
+                    <!-- Purchase Price -->
+                    <div>
+                        <label for="purchasePrice" class="block text-sm font-medium text-gray-700 mb-1">Vehicle Price (RM)</label>
+                        <input type="number" id="purchasePrice" value="90600"
+                            class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200"
+                            step="100">
+                    </div>
+
+                    <!-- Down Payment -->
+                    <div>
+                        <label for="downPayment" class="block text-sm font-medium text-gray-700 mb-1">Down Payment (RM)</label>
+                        <input type="number" id="downPaymentAmount" value="9060"
+                            class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200"
+                            step="100">
+                    </div>
+
+                    <!-- Loan Details -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="interestRate" class="block text-sm font-medium text-gray-700 mb-1">Interest Rate (% p.a.)</label>
+                            <input type="number" id="interestRate" value="3.5"
+                                class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200"
+                                step="0.1">
+                        </div>
+                        <div>
+                            <label for="loanTenure" class="block text-sm font-medium text-gray-700 mb-1">Loan Tenure (Years)</label>
+                            <input type="number" id="loanTenure" value="5" min="3" max="10"
+                                class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200"
+                                step="1">
+                        </div>
+                    </div>
+
+                    <!-- Running Costs -->
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-700 mb-3">Estimated Running Costs</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label for="annualMileage" class="block text-sm font-medium text-gray-700 mb-1">Annual Mileage (km)</label>
+                                <input type="number" id="annualMileage" value="15000"
+                                    class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200"
+                                    step="1000">
+                            </div>
+                            <div>
+                                <label for="fuelEfficiency" class="block text-sm font-medium text-gray-700 mb-1">Fuel Efficiency (km/L)</label>
+                                <input type="number" id="fuelEfficiency" value="15"
+                                    class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200"
+                                    step="1">
+                            </div>
+                            <div>
+                                <label for="fuelPrice" class="block text-sm font-medium text-gray-700 mb-1">Fuel Price (RM/L)</label>
+                                <input type="number" id="fuelPrice" value="2.05"
+                                    class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200"
+                                    step="0.01">
+                            </div>
+                            <div>
+                                <label for="annualMaintenance" class="block text-sm font-medium text-gray-700 mb-1">Annual Maintenance (RM)</label>
+                                <input type="number" id="annualMaintenance" value="600"
+                                    class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200"
+                                    step="10">
+                            </div>
+                            <div>
+                                <label for="annualRoadTax" class="block text-sm font-medium text-gray-700 mb-1">Annual Road Tax (RM)</label>
+                                <input type="number" id="annualRoadTax" value="90"
+                                    class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200"
+                                    step="1">
+                            </div>
+                            <div>
+                                <label for="annualInsurance" class="block text-sm font-medium text-gray-700 mb-1">Annual Insurance (RM)</label>
+                                <input type="number" id="annualInsurance" value="1200"
+                                    class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200"
+                                    step="10">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Output Section -->
+            <div class="bg-gray-50 p-6 rounded-2xl shadow-inner flex flex-col justify-between">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Calculated Costs</h2>
+                    <div class="space-y-4 text-gray-700">
+                        <div class="flex justify-between items-center bg-white p-4 rounded-xl shadow">
+                            <span class="font-medium">Loan Amount:</span>
+                            <span id="loanAmount" class="font-bold text-lg text-indigo-600">RM 0.00</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-white p-4 rounded-xl shadow">
+                            <span class="font-medium">Total Interest Paid:</span>
+                            <span id="totalInterestPaid" class="font-bold text-lg text-indigo-600">RM 0.00</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-white p-4 rounded-xl shadow">
+                            <span class="font-medium">Total Loan Cost:</span>
+                            <span id="totalLoanCost" class="font-bold text-lg text-indigo-600">RM 0.00</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-white p-4 rounded-xl shadow">
+                            <span class="font-medium">Monthly Loan Payment:</span>
+                            <span id="monthlyLoanPayment" class="font-bold text-lg text-indigo-600">RM 0.00</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-white p-4 rounded-xl shadow">
+                            <span class="font-medium"><span id="runningCostTenure">5</span>-Year Running Costs:</span>
+                            <span id="totalRunningCosts" class="font-bold text-lg text-indigo-600">RM 0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Total Cost of Ownership -->
+                <div class="mt-8 text-center">
+                    <div class="bg-indigo-600 text-white rounded-3xl p-6 shadow-xl transform transition-all duration-300 hover:scale-105">
+                        <p class="text-lg font-medium mb-1">Total Cost of Ownership (<span id="tcoTenure">5</span> Years)</p>
+                        <p id="totalTCO" class="text-4xl sm:text-5xl font-extrabold">RM 0.00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="mt-8 text-center text-gray-500 text-sm">
+            <p>Calculations are for informational purposes only and may vary based on actual terms.</p>
+        </footer>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Firebase configuration and initialization
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+        
+        // Log Firebase events for debugging
+        setLogLevel('debug');
+
+        // Function to save calculations to Firestore
+        async function saveCalculations() {
+            if (!auth.currentUser) {
+                console.log("Not signed in, cannot save calculations.");
+                return;
+            }
+
+            const userId = auth.currentUser.uid;
+            const purchasePrice = parseFloat(document.getElementById('purchasePrice').value) || 0;
+            const downPaymentAmount = parseFloat(document.getElementById('downPaymentAmount').value) || 0;
+            const interestRate = parseFloat(document.getElementById('interestRate').value) || 0;
+            const loanTenure = parseFloat(document.getElementById('loanTenure').value) || 0;
+            const annualMileage = parseFloat(document.getElementById('annualMileage').value) || 0;
+            const fuelEfficiency = parseFloat(document.getElementById('fuelEfficiency').value) || 0;
+            const fuelPrice = parseFloat(document.getElementById('fuelPrice').value) || 0;
+            const annualMaintenance = parseFloat(document.getElementById('annualMaintenance').value) || 0;
+            const annualRoadTax = parseFloat(document.getElementById('annualRoadTax').value) || 0;
+            const annualInsurance = parseFloat(document.getElementById('annualInsurance').value) || 0;
+
+            const calculationData = {
+                purchasePrice,
+                downPaymentAmount,
+                interestRate,
+                loanTenure,
+                annualMileage,
+                fuelEfficiency,
+                fuelPrice,
+                annualMaintenance,
+                annualRoadTax,
+                annualInsurance,
+                lastUpdated: new Date()
+            };
+
+            const docPath = `/artifacts/${appId}/users/${userId}/calculations/main`;
+            try {
+                await setDoc(doc(db, docPath), calculationData, { merge: true });
+                console.log("Calculations saved successfully!");
+            } catch (error) {
+                console.error("Error saving calculations:", error);
+            }
+        }
+
+        // Function to load calculations from Firestore
+        async function loadCalculations(userId) {
+            const docPath = `/artifacts/${appId}/users/${userId}/calculations/main`;
+            try {
+                const docSnap = await getDoc(doc(db, docPath));
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    document.getElementById('purchasePrice').value = data.purchasePrice;
+                    document.getElementById('downPaymentAmount').value = data.downPaymentAmount;
+                    document.getElementById('interestRate').value = data.interestRate;
+                    document.getElementById('loanTenure').value = data.loanTenure;
+                    document.getElementById('annualMileage').value = data.annualMileage;
+                    document.getElementById('fuelEfficiency').value = data.fuelEfficiency;
+                    document.getElementById('fuelPrice').value = data.fuelPrice;
+                    document.getElementById('annualMaintenance').value = data.annualMaintenance;
+                    document.getElementById('annualRoadTax').value = data.annualRoadTax;
+                    document.getElementById('annualInsurance').value = data.annualInsurance;
+                    console.log("Calculations loaded successfully!");
+                } else {
+                    console.log("No saved calculations found. Using defaults.");
+                }
+            } catch (error) {
+                console.error("Error loading calculations:", error);
+            }
+        }
+
+        // Main function to calculate all costs and update the UI
+        function calculateTCO() {
+            // Get input values from the form
+            const purchasePrice = parseFloat(document.getElementById('purchasePrice').value) || 0;
+            const downPaymentAmount = parseFloat(document.getElementById('downPaymentAmount').value) || 0;
+            const interestRate = parseFloat(document.getElementById('interestRate').value) / 100 || 0;
+            const loanTenure = parseFloat(document.getElementById('loanTenure').value) || 0;
+            const annualMileage = parseFloat(document.getElementById('annualMileage').value) || 0;
+            const fuelEfficiency = parseFloat(document.getElementById('fuelEfficiency').value) || 0;
+            const fuelPrice = parseFloat(document.getElementById('fuelPrice').value) || 0;
+            const annualMaintenance = parseFloat(document.getElementById('annualMaintenance').value) || 0;
+            const annualRoadTax = parseFloat(document.getElementById('annualRoadTax').value) || 0;
+            const annualInsurance = parseFloat(document.getElementById('annualInsurance').value) || 0;
+
+            // Update the display text for running costs and TCO
+            document.getElementById('runningCostTenure').innerText = loanTenure;
+            document.getElementById('tcoTenure').innerText = loanTenure;
+
+            // Calculate loan details using the flat-rate interest method
+            const loanAmount = purchasePrice - downPaymentAmount;
+            const totalInterestPaid = loanAmount * interestRate * loanTenure;
+            const totalLoanCost = loanAmount + totalInterestPaid;
+            const numberOfPayments = loanTenure * 12;
+            const monthlyLoanPayment = totalLoanCost / numberOfPayments;
+
+            // Calculate running costs over the specified tenure
+            const totalFuelCost = (annualMileage / fuelEfficiency) * fuelPrice * loanTenure;
+            const totalMaintenanceCost = annualMaintenance * loanTenure;
+            const totalRoadTaxCost = annualRoadTax * loanTenure;
+            const totalInsuranceCost = annualInsurance * loanTenure;
+            const totalRunningCosts = totalFuelCost + totalMaintenanceCost + totalRoadTaxCost + totalInsuranceCost;
+
+            // Calculate Total Cost of Ownership (TCO)
+            const totalTCO = downPaymentAmount + totalLoanCost + totalRunningCosts;
+
+            // Update the UI with calculated values
+            document.getElementById('loanAmount').innerText = `RM ${loanAmount.toFixed(2)}`;
+            document.getElementById('totalInterestPaid').innerText = `RM ${totalInterestPaid.toFixed(2)}`;
+            document.getElementById('totalLoanCost').innerText = `RM ${totalLoanCost.toFixed(2)}`;
+            document.getElementById('monthlyLoanPayment').innerText = `RM ${monthlyLoanPayment.toFixed(2)}`;
+            document.getElementById('totalRunningCosts').innerText = `RM ${totalRunningCosts.toFixed(2)}`;
+            document.getElementById('totalTCO').innerText = `RM ${totalTCO.toFixed(2)}`;
+        }
+
+        // A helper function to limit how often a function is called.
+        // It waits until the user has stopped typing for a certain amount of time.
+        const debounce = (func, delay) => {
+            let timeoutId;
+            return (...args) => {
+                clearTimeout(timeoutId);
+                timeoutId = setTimeout(() => {
+                    func(...args);
+                }, delay);
+            };
+        };
+
+        // Main function to calculate all costs and save
+        function calculateTCOAndSave() {
+            calculateTCO();
+            saveCalculations();
+        }
+        
+        // Create a debounced version of the function to be called on input.
+        const debouncedCalculateAndSave = debounce(calculateTCOAndSave, 500);
+
+        // Initial authentication on page load and add event listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add event listeners to all input fields
+            const inputIds = [
+                'purchasePrice', 'downPaymentAmount', 'interestRate', 'loanTenure',
+                'annualMileage', 'fuelEfficiency', 'fuelPrice', 'annualMaintenance',
+                'annualRoadTax', 'annualInsurance'
+            ];
+            
+            inputIds.forEach(id => {
+                const inputElement = document.getElementById(id);
+                if (inputElement) {
+                    inputElement.addEventListener('input', debouncedCalculateAndSave);
+                }
+            });
+
+            // Immediately calculate costs with default values on page load
+            calculateTCO();
+
+            // Initial authentication attempt
+            async function authenticate() {
+                try {
+                    if (initialAuthToken) {
+                        await signInWithCustomToken(auth, initialAuthToken);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                } catch (error) {
+                    console.error("Firebase authentication failed:", error);
+                }
+            }
+
+            // User authentication state listener
+            onAuthStateChanged(auth, async (user) => {
+                if (user) {
+                    const userId = user.uid;
+                    await loadCalculations(userId);
+                    calculateTCO();
+                } else {
+                    console.log("Not signed in, no calculations to load.");
+                }
+            });
+            
+            authenticate();
+        });
+    </script>
+</body>
+</html>
